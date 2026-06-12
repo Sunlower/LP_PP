@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>PontoPoder — O Nordeste que faz negócios</title>
+  <meta name="description" content="Análises de mercado, movimentos da economia regional e tendências globais que impactam quem empreende e investe no Nordeste.">
+
+
+  <style>
+    /* ============================================================
+       1. VARIÁVEIS DE DESIGN
+       Paleta principal: preto #000 e branco #fff.
+       Tons de cinza para estados interativos e elementos decorativos.
+    ============================================================ */
+    :root {
+      /* Cores base */
+      --color-black:         #000000;
+      --color-white:         #FFFFFF;
+      --color-page-bg:       #FCFCFC;
+
+      /* Escala de cinza */
+      --color-gray-100:      #F4F4F4;
+      --color-gray-200:      #E8E8E8;
+      --color-gray-300:      #CCCCCC;
+      --color-gray-500:      #888888;
+      --color-gray-700:      #444444;
+
+      /* Estados interativos — variações sobre o preto */
+      --color-btn-hover:     #1A1A1A;
+      --color-btn-active:    #333333;
+      --color-input-border:  #CCCCCC;
+      --color-input-hover:   #888888;
+      --color-input-focus:   #000000;
+      --color-input-filled-bg: #F4F4F4;
+      --color-input-filled-border: #444444;
+      --color-link-hover:    #555555;
+      --color-error:         #CC0000;
+
+      /* Tipografia */
+      --font-serif:  Georgia, 'Times New Roman', serif;
+      --font-sans:   Georgia, 'Times New Roman', serif;
+
+      /* Forma */
+      --radius:      4px;
+
+      /* Transição padrão */
+      --transition:  0.2s ease;
+    }
+
+    /* ============================================================
+       2. RESET E BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-page-bg);
+      color: var(--color-black);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--color-black);
+      text-decoration: underline;
+      transition: color var(--transition);
+    }
+
+    a:hover {
+      color: var(--color-link-hover);
+    }
+
+    /* ============================================================
+       3. TICKER / MARQUEE
+       Carrossel horizontal contínuo no topo da página.
+       O bloco de itens é duplicado: a animação desloca -50%,
+       criando um loop perfeito sem salto visual.
+    ============================================================ */
+    .ticker {
+      background-color: #FCFCFC;
+      color: #4F4F60;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 11px 0;
+    }
+
+    /* Pausa ao hover — acessibilidade (movimento reduzido implícito) */
+    .ticker:hover .ticker__track {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker .ticker__track {
+        animation-play-state: paused;
+      }
+    }
+
+    .ticker__track {
+      display: inline-flex;
+      align-items: center;
+      /* -50% = largura de 1 dos 2 blocos idênticos */
+      animation: ticker-scroll 28s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .ticker__word {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0 28px;
+      flex-shrink: 0;
+    }
+
+    .ticker__dot {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: #4F4F60;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       4. HEADER
+    ============================================================ */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    /* Logo — link wrapper */
+    .header__logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .header__logo-img {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+
+    /* ============================================================
+       5. HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      padding: 72px 48px 80px;
+      overflow: hidden;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      width: fit-content;
+      /* Garante que as linhas do headline não quebrem além do <br> intencional */
+      white-space: nowrap;
+    }
+
+    /* No subtitle o white-space volta ao normal para permitir quebra do parágrafo */
+    .hero__subtitle {
+      white-space: normal;
+    }
+
+    .hero__headline {
+      font-family: var(--font-serif);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--color-black);
+      margin-bottom: 28px;
+    }
+
+    .hero__headline--l1 {
+      /* 11.5vw preenche ~375px mobile sem quebrar; clamp em 64px no desktop */
+      font-size: clamp(40px, 11.5vw, 64px);
+      display: block;
+      margin-bottom: 8px;
+      white-space: nowrap;
+    }
+
+    .hero__headline--l2 {
+      /* proporcional a l1 — ratio 60/64 ≈ 0.937 */
+      font-size: clamp(38px, 10.8vw, 60px);
+      display: block;
+      white-space: nowrap;
+    }
+
+    .hero__subtitle {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-black);
+      max-width: 500px;
+    }
+
+
+    /* ============================================================
+       6. SEÇÃO FORMULÁRIO
+       Fundo branco (#FFFFFF) isolado do restante da página (#FCFCFC).
+       A logo decorativa é centralizada absolutamente na seção.
+    ============================================================ */
+    .form-section {
+      position: relative;
+      background-color: var(--color-white);
+      padding: 72px 48px 80px;
+      overflow: hidden;
+    }
+
+    .form-section__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+    }
+
+    .form-section__title {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--color-black);
+      margin-bottom: 32px;
+    }
+
+    /* Logo decorativa — ancorada à direita da seção, parcialmente cortada.
+       filter: invert(1) converte branco → preto para ser visível sobre fundo branco. */
+    .form-section__deco {
+      position: absolute;
+      top: 50%;
+      right: -8%;
+      transform: translateY(-50%);
+      width: clamp(320px, 45vw, 600px);
+      height: auto;
+      opacity: 1;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       7. FORMULÁRIO — CAMPOS E ESTADOS
+       Estados mapeados:
+         default      → borda cinza clara
+         hover        → borda cinza médio
+         focus        → borda preta + sombra sutil
+         preenchido   → fundo cinza-100 + borda cinza-700
+         inválido     → borda vermelha (após interação)
+         disabled     → fundo acinzentado, cursor bloqueado
+    ============================================================ */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field__label {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-black);
+      letter-spacing: 0.01em;
+    }
+
+    .field__required {
+      color: var(--color-black);
+      margin-left: 1px;
+    }
+
+    /* Input — estado default */
+    .field__input {
+      width: 100%;
+      max-width: 440px;
+      padding: 12px 14px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--color-black);
+      background-color: var(--color-white);
+      border: 1.5px solid var(--color-input-border);
+      border-radius: var(--radius);
+      outline: none;
+      transition:
+        border-color var(--transition),
+        background-color var(--transition),
+        box-shadow var(--transition);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    /* Placeholder */
+    .field__input::placeholder {
+      color: var(--color-gray-300);
+      opacity: 1;
+    }
+
+    /* Hover — ainda sem foco */
+    .field__input:hover:not(:focus):not(:disabled) {
+      border-color: var(--color-input-hover);
+    }
+
+    /* Focus */
+    .field__input:focus {
+      border-color: var(--color-input-focus);
+      box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /*
+      Preenchido: usa placeholder=" " (espaço) no HTML para que
+      :not(:placeholder-shown) detecte que o campo tem valor.
+    */
+    .field__input:not(:placeholder-shown):not(:focus) {
+      border-color: var(--color-input-filled-border);
+      background-color: var(--color-input-filled-bg);
+    }
+
+    /* Inválido (após o usuário interagir) */
+    .field__input:invalid:not(:placeholder-shown):not(:focus) {
+      border-color: var(--color-error);
+      background-color: var(--color-white);
+    }
+
+    /* Disabled */
+    .field__input:disabled {
+      background-color: var(--color-gray-200);
+      color: var(--color-gray-500);
+      border-color: var(--color-gray-200);
+      cursor: not-allowed;
+    }
+
+    /* ============================================================
+       8. BOTÃO PRIMÁRIO — "Inscrever"
+       Estados: default → hover → active → focus → disabled/loading
+    ============================================================ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 440px;
+      padding: 15px 24px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--color-white);
+      background-color: var(--color-black);
+      border: 2px solid var(--color-black);
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition),
+        opacity var(--transition);
+    }
+
+    /* Hover */
+    .btn-primary:hover {
+      background-color: var(--color-btn-hover);
+      border-color: var(--color-btn-hover);
+    }
+
+    /* Active */
+    .btn-primary:active {
+      background-color: var(--color-btn-active);
+      border-color: var(--color-btn-active);
+      transform: translateY(1px);
+    }
+
+    /* Focus */
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--color-black);
+      outline-offset: 3px;
+      border-radius: var(--radius);
+    }
+
+    /* Disabled / loading */
+    .btn-primary:disabled,
+    .btn-primary[aria-busy="true"] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       9. TEXTO DE PRIVACIDADE
+    ============================================================ */
+    .form__privacy {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--color-gray-700);
+      max-width: 440px;
+    }
+
+    .form__privacy a {
+      color: var(--color-black);
+      font-weight: 500;
+      text-underline-offset: 2px;
+    }
+
+    .form__privacy a:hover {
+      color: var(--color-link-hover);
+    }
+
+    .form__privacy a:focus-visible {
+      outline: 2px solid var(--color-black);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    /* ============================================================
+       10. SEÇÕES DE CONTEÚDO INTERMEDIÁRIO
+    ============================================================ */
+
+    /* Divisor com losango central */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 48px;
+      margin: 0;
+    }
+
+    .divider__line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--color-gray-200);
+    }
+
+    .divider__diamond {
+      width: 8px;
+      height: 8px;
+      background-color: var(--color-black);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* Seção: Por que assinar */
+    .why-section {
+      padding: 64px 48px 72px;
+    }
+
+    .why-section__label {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--color-black);
+      margin-bottom: 48px;
+    }
+
+    .why-section__stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--color-white);
+      padding: 24px;
+      border-radius: 8px;
+      flex: 1 1 180px; /* quebra para próxima linha antes de comprimir */
+      overflow: hidden;
+    }
+
+    /* Número do stat: escala com o container para nunca sobrepor */
+    .stat__number {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--color-black);
+      letter-spacing: -0.03em;
+      display: block;
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+
+    /* Descrição do stat: escala junto para manter proporção */
+    .stat__desc {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--color-black);
+      text-align: center;
+      max-width: 100%;
+    }
+
+    /* Seção: O que você vai receber */
+    .topics-section {
+      padding: 64px 48px 72px;
+    }
+
+    .topics-section__label {
+      font-family: var(--font-sans);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--color-black);
+      margin-bottom: 32px;
+    }
+
+    .topics-section__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 18px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--color-black);
+      border: 1.5px solid var(--color-gray-300);
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .tag:hover {
+      border-color: var(--color-black);
+      background-color: var(--color-gray-100);
+    }
+
+    /* Seção: Citação */
+    .quote-section {
+      padding: 64px 48px 72px;
+    }
+
+    .quote-section__text {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3.5vw, 40px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--color-black);
+      margin-bottom: 24px;
+      max-width: 820px;
+      padding-left: 24px;
+      border-left: 3px solid var(--color-black);
+    }
+
+    .quote-section__source {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--color-gray-700);
+      padding-left: 24px;
+    }
+
+    /* Responsivo — seções intermediárias */
+    @media (min-width: 1280px) {
+      .divider,
+      .why-section,
+      .topics-section,
+      .quote-section {
+        padding-left: 300px;
+        padding-right: 300px;
+      }
+    }
+
+    @media (min-width: 960px) and (max-width: 1279px) {
+      .divider,
+      .why-section,
+      .topics-section,
+      .quote-section {
+        padding-left: 120px;
+        padding-right: 120px;
+      }
+    }
+
+    @media (max-width: 959px) {
+      .divider,
+      .why-section,
+      .topics-section,
+      .quote-section {
+        padding-left: 48px;
+        padding-right: 48px;
+      }
+      .why-section__stats {
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .divider,
+      .why-section,
+      .topics-section,
+      .quote-section {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      /* Cards empilhados verticalmente no mobile, layout interno igual ao desktop */
+      .why-section__stats {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .stat {
+        flex: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+      }
+      .stat__number {
+        font-size: 56px;
+      }
+      .stat__desc {
+        font-size: 14px;
+        max-width: 100%;
+      }
+    }
+
+    /* ============================================================
+       11. RODAPÉ
+       Links obrigatórios CAN-SPAM / LGPD estão aqui:
+         • Política de Privacidade
+         • Cancelar inscrição — usar %%unsub_center_url%% do SFMC
+    ============================================================ */
+    .footer {
+      border-top: 1px solid var(--color-gray-200);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer__left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer__copy {
+      font-size: 12px;
+      color: var(--color-gray-700);
+    }
+
+    .footer__links {
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .footer__links a {
+      color: var(--color-black);
+      font-weight: 500;
+      text-underline-offset: 2px;
+      transition: color var(--transition);
+    }
+
+    .footer__links a:hover {
+      color: var(--color-link-hover);
+    }
+
+    .footer__links a:focus-visible {
+      outline: 2px solid var(--color-black);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .footer__sep {
+      margin: 0 10px;
+      color: var(--color-gray-500);
+      user-select: none;
+    }
+
+    /* Logomarca no rodapé */
+    .footer__mark {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      transition: opacity var(--transition);
+    }
+
+    .footer__mark:hover {
+      opacity: 0.6;
+    }
+
+    .footer__mark-img {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    /* ============================================================
+       11. RESPONSIVO
+       Breakpoints:
+         ≥ 1280px  → desktop largo: gutter 300px
+         960–1279px → desktop médio: gutter 120px
+         600–959px  → tablet: gutter 48px
+         < 600px    → mobile: gutter 20px
+
+       O ticker (.ticker) é full-width em todos os tamanhos —
+       não recebe padding lateral em nenhum breakpoint.
+    ============================================================ */
+
+    /* — Desktop largo (≥ 1280px) — */
+    @media (min-width: 1280px) {
+      .header {
+        padding-left: 300px;
+        padding-right: 300px;
+      }
+      .hero {
+        padding-left: 300px;
+        padding-right: 300px;
+      }
+      .form-section {
+        padding-left: 300px;
+        padding-right: 300px;
+      }
+      .footer {
+        padding-left: 300px;
+        padding-right: 300px;
+      }
+      .form-section__deco {
+        right: 300px;
+      }
+    }
+
+    /* — Desktop médio (960px–1279px) — */
+    @media (min-width: 960px) and (max-width: 1279px) {
+      .header {
+        padding-left: 120px;
+        padding-right: 120px;
+      }
+      .hero {
+        padding-left: 120px;
+        padding-right: 120px;
+      }
+      .form-section {
+        padding-left: 120px;
+        padding-right: 120px;
+      }
+      .footer {
+        padding-left: 120px;
+        padding-right: 120px;
+      }
+    }
+
+    /* — Tablet (600px–959px) — */
+    @media (max-width: 959px) {
+      .header {
+        padding: 20px 48px;
+      }
+      .hero {
+        padding: 56px 48px 64px;
+      }
+      .form-section {
+        padding: 56px 48px 64px;
+      }
+      .footer {
+        padding: 24px 48px;
+      }
+      .field__input,
+      .btn-primary {
+        max-width: 100%;
+      }
+      /* Hug desativado: texto volta a quebrar normalmente */
+      .hero__content {
+        width: 100%;
+        white-space: normal;
+      }
+    }
+
+    /* — Mobile (< 600px) — */
+    @media (max-width: 599px) {
+      .header {
+        padding: 16px 20px;
+      }
+      .header__logo-img {
+        height: 22px;
+      }
+      .hero {
+        padding: 40px 20px 52px;
+      }
+
+      .form-section {
+        padding: 40px 20px 56px;
+      }
+      .form-section__deco {
+        width: 90vw;
+        opacity: 0.04;
+      }
+      .footer {
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .footer__mark-img {
+        height: 28px;
+      }
+      .field__input,
+      .btn-primary {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       TICKER — Carrossel de categorias
+       Estrutura: 2 blocos idênticos lado a lado.
+       A animação desloca -50% (= largura de 1 bloco),
+       reiniciando sem salto visual.
+  ============================================================ -->
+  <div class="ticker" role="marquee" aria-label="Categorias da newsletter">
+    <!--
+      4 blocos idênticos garantem preenchimento em qualquer largura de tela.
+      A animação desloca -50% (= largura de 2 blocos), criando loop sem salto.
+    -->
+    <div class="ticker__track" aria-hidden="true">
+
+      <!-- Bloco 1 -->
+      <span class="ticker__word">Mercados</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Tendências</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Performance</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Negócios</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Inovação</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Economia</span><span class="ticker__dot"></span>
+
+      <!-- Bloco 2 -->
+      <span class="ticker__word">Mercados</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Tendências</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Performance</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Negócios</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Inovação</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Economia</span><span class="ticker__dot"></span>
+
+      <!-- Bloco 3 — espelho para loop contínuo -->
+      <span class="ticker__word">Mercados</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Tendências</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Performance</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Negócios</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Inovação</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Economia</span><span class="ticker__dot"></span>
+
+      <!-- Bloco 4 — espelho para loop contínuo -->
+      <span class="ticker__word">Mercados</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Tendências</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Performance</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Negócios</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Inovação</span><span class="ticker__dot"></span>
+      <span class="ticker__word">Economia</span><span class="ticker__dot"></span>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="header" role="banner">
+    <a href="#" class="header__logo" aria-label="PontoPoder — página inicial">
+      <img src="Logo_PontoPoder.png" alt="PontoPoder" class="header__logo-img">
+    </a>
+
+  </header>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL
+  ============================================================ -->
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="hero__content">
+        <h1 class="hero__headline" id="hero-headline">
+          <span class="hero__headline--l1">A Política além</span>
+          <span class="hero__headline--l2">da notícia.</span>
+        </h1>
+        <p class="hero__subtitle">
+          O PontoPoder entrega, toda semana, uma leitura apurada sobre o cenário político do Ceará — eleições, movimentos partidários e os bastidores do poder — sem perder de vista o que acontece em Brasília e como isso afeta o Estado. Para quem quer entender, não apenas acompanhar.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ============================================================
+         FORMULÁRIO DE INSCRIÇÃO
+
+         Integração com Salesforce Marketing Cloud:
+         ─────────────────────────────────────────
+         • action: substituir "#" pela URL do CloudPage de destino (POST handler)
+           Ex: action="%%=CloudPagesURL(XXXX)=%%"
+         • Campos name="": devem coincidir com colunas da Data Extension
+         • Para CSRF: adicionar campo oculto com %%=v(@token)=%% se configurado
+         • Após envio bem-sucedido: redirecionar via AMPscript Redirect()
+    ============================================================ -->
+    <section class="form-section" id="form" aria-labelledby="form-title">
+
+      <!-- Logo decorativa centralizada — visível como marca d'água sutil -->
+      <img
+        src="Logo_PontoPoder_Responsivo_Branco.png"
+        alt=""
+        class="form-section__deco"
+        aria-hidden="true"
+      >
+
+      <div class="form-section__inner">
+      <h2 class="form-section__title" id="form-title">Inscreva-se na nossa News</h2>
+
+      <form class="form" method="POST" action="#" novalidate>
+
+        <!-- Campo: Nome -->
+        <div class="field">
+          <label class="field__label" for="nome">
+            Nome<span class="field__required" aria-hidden="true"> *</span>
+          </label>
+          <input
+            class="field__input"
+            type="text"
+            id="nome"
+            name="nome"
+            placeholder=" "
+            required
+            autocomplete="name"
+            aria-required="true"
+            aria-describedby="nome-hint"
+          >
+        </div>
+
+        <!-- Campo: Email -->
+        <div class="field">
+          <label class="field__label" for="email">
+            Email<span class="field__required" aria-hidden="true"> *</span>
+          </label>
+          <input
+            class="field__input"
+            type="email"
+            id="email"
+            name="email"
+            placeholder=" "
+            required
+            autocomplete="email"
+            aria-required="true"
+          >
+        </div>
+
+        <!-- Botão de envio -->
+        <div>
+          <button class="btn-primary" type="submit">
+            Inscrever
+          </button>
+        </div>
+
+        <!-- Aviso de privacidade -->
+        <p class="form__privacy">
+          Ao se inscrever você concorda com nossa
+          <a href="#politica-privacidade">Política de Privacidade</a>.
+          Cancele quando quiser, sem complicação.
+        </p>
+
+      </form>
+      </div><!-- /.form-section__inner -->
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       SEÇÃO: POR QUE ASSINAR
+  ============================================================ -->
+  <section class="why-section" aria-labelledby="why-label">
+    <p class="why-section__label" id="why-label">Por que assinar</p>
+    <div class="why-section__stats">
+      <div class="stat">
+        <span class="stat__number">1x</span>
+        <p class="stat__desc">por semana, sempre às terças-feiras cedo</p>
+      </div>
+      <div class="stat">
+        <span class="stat__number">5min</span>
+        <p class="stat__desc">de leitura focada, sem enrolação</p>
+      </div>
+      <div class="stat">
+        <span class="stat__number">100%</span>
+        <p class="stat__desc">gratuito, sem paywall</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Divisor -->
+  <div class="divider" aria-hidden="true">
+    <span class="divider__line"></span>
+    <span class="divider__diamond"></span>
+    <span class="divider__line"></span>
+  </div>
+
+  <!-- ============================================================
+       SEÇÃO: O QUE VOCÊ VAI RECEBER
+  ============================================================ -->
+  <section class="topics-section" aria-labelledby="topics-label">
+    <p class="topics-section__label" id="topics-label">O que você vai receber</p>
+    <div class="topics-section__tags">
+      <span class="tag">Indicadores do Ceará</span>
+      <span class="tag">Gestão &amp; Liderança</span>
+      <span class="tag">Infraestrutura</span>
+      <span class="tag">Comércio exterior</span>
+      <span class="tag">Startups &amp; inovação</span>
+      <span class="tag">Agronegócio</span>
+      <span class="tag">Economia regional</span>
+      <span class="tag">Mercado financeiro</span>
+      <span class="tag">Empreendedorismo</span>
+    </div>
+  </section>
+
+  <!-- Divisor -->
+  <div class="divider" aria-hidden="true">
+    <span class="divider__line"></span>
+    <span class="divider__diamond"></span>
+    <span class="divider__line"></span>
+  </div>
+
+  <!-- ============================================================
+       SEÇÃO: CITAÇÃO
+  ============================================================ -->
+  <section class="quote-section">
+    <p class="quote-section__text">
+      "Informação de qualidade é o maior diferencial competitivo de quem toma decisões no Nordeste."
+    </p>
+    <p class="quote-section__source">DN Business — Jornalismo econômico para quem decide</p>
+  </section>
+
+  <!-- ============================================================
+       RODAPÉ
+       Links obrigatórios CAN-SPAM / LGPD:
+         • Política de Privacidade
+         • Cancelar inscrição:
+           substituir href pelo link do Marketing Cloud:
+           href="%%unsub_center_url%%"
+           ou: href="%%=RedirectTo(CloudPagesURL(NNNN))=%%"
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__left">
+      <span class="footer__copy">
+        @2026 Diário do Nordeste. Todos os direitos reservados.
+      </span>
+      <nav class="footer__links" aria-label="Links legais">
+        <a href="#politica-privacidade" id="politica-privacidade">
+          Política de Privacidade
+        </a>
+        <span class="footer__sep" aria-hidden="true">•</span>
+        <!--
+          SFMC: substituir o href abaixo pelo token de cancelamento:
+          href="%%unsub_center_url%%"
+        -->
+        <a href="#cancelar-inscricao">Cancelar inscrição</a>
+      </nav>
+    </div>
+
+    <a href="#" class="footer__mark" aria-label="PontoPoder">
+      <img src="Logo_PontoPoder_Reduzida_Preta.png" alt="PontoPoder" class="footer__mark-img">
+    </a>
+  </footer>
+
+</body>
+</html>
